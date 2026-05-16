@@ -1,0 +1,33 @@
+# Model checkpoints (too large for GitHub — use releases or LFS)
+*.pt
+checkpoints*/
+exported/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+*.ipynb_checkpoints
+
+# Dataset (not to be committed)
+musdb18*/
+test_outputs/
+*.zip
+
+# Android build artifacts
+BSSUNetApp/.gradle/
+BSSUNetApp/build/
+BSSUNetApp/app/build/
+BSSUNetApp/.idea/
+BSSUNetApp/local.properties
+BSSUNetApp/**/*.iml
+
+# Misc
+.DS_Store
+Thumbs.db
+*.log
+*.wav

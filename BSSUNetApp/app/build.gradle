@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.bssunet.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.bssunet.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // Keep the large ONNX model uncompressed so it can be memory-mapped
+    aaptOptions {
+        noCompress "onnx"
+    }
+}
+
+dependencies {
+    // ONNX Runtime for Android
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.17.3'
+
+    // Audio processing (WAV read/write via Java AudioRecord / AudioTrack)
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.activity:activity:1.8.2'
+    implementation 'androidx.documentfile:documentfile:1.0.1'
+    implementation 'androidx.cardview:cardview:1.0.0'
+
+    // Coroutines for background inference
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+}
